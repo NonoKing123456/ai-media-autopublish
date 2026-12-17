@@ -18,10 +18,10 @@
   - `tools/cover.py`：基于 Pillow 2x 超采样的代码化封面生成器。
 - **每日无人值守定时自动化 (`automation/`)**：
   - `automation/daily-ai-media-publish/sidecar.json`：每天北京时间 `08:00`（`CRON_TZ=Asia/Shanghai 0 8 * * *`）自动执行“防撞题检索 → 联网调研 → 写稿 → 封面与漫画出图 → 6 道自动审稿 → 三平台直发”闭环。
-- **完整内容人设、写作/发布 Agent Skills 与实测作品库**：
+- **完整内容人设、写作/发布 Agent Skills 与新稿模板**：
   - `CLAUDE.md`、`config/ai_insights_playbook.md`、`config/platforms.yaml`：双栏目（《AI时代洞见》《AI新闻近报》）写作铁律与平台配置。
   - `.claude/skills/`：包含 `write-posts` 与 `publish` 技能及三平台实测 DOM 手册（`wechat_mp.md`、`zhihu.md`、`baijiahao.md`）。
-  - `content/published/` & `content/drafts/`：含新稿模板 `_template/` 及多篇实测完整图文成稿。
+  - `content/drafts/_template/`：标准新稿模板（本地业务稿件目录默认由 `.gitignore` 忽略，不入库）。
 
 ---
 
@@ -50,9 +50,7 @@
 │   ├── platforms.yaml             # 9 大平台发布方式与字数/素材上限配置
 │   └── ai_insights_playbook.md    # 双栏目人设标杆、主编思考协议与审稿规范
 ├── content/
-│   ├── drafts/_template/          # 新稿标准模板
-│   ├── drafts/                    # 草稿与测试稿
-│   └── published/                 # 已完成三平台发布的完整图文稿件
+│   └── drafts/_template/          # 新稿标准模板（实际稿件与已发内容默认本地保留）
 ├── assets/logos/                  # 账号品牌视觉 Logo 方案
 ├── CLAUDE.md                      # 工作区总规则
 ├── .env.example                   # 环境变量模板（公众号官方 API 可选）

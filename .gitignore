@@ -4,8 +4,11 @@
 !.env.example
 cookies/
 
-# Generated exports, screenshots & logs
+# Local articles & generated exports (keep only _template in git)
 content/out/
+content/published/
+content/drafts/*
+!content/drafts/_template/
 *.log
 
 # Python & OS artifacts
