@@ -1,0 +1,26 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Asia/Shanghai 0 8 * * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "你正在执行每日北京时间早上 8:00 的无人值守自媒体生产与三平台直发任务。工作区路径为 <WORKSPACE_PATH>。\n\n【执行前必读】\n1. 先读取 <WORKSPACE_PATH>/CLAUDE.md 与 <WORKSPACE_PATH>/config/ai_insights_playbook.md，严格遵守双栏目人设、主编脱模思考3关、禁用词清零、引用直达URL、三平台封面与手机配图规范以及合规禁区（不碰政治/医疗/投资建议，不读不打印 .env 或 cookies/）。\n2. 运行 `python -m publisher list` 并检查 content/published/ 与 content/drafts/，严禁与已发或草稿撞题。\n\n【今日产出任务（共 1–3 篇）】\n任务 A（必做 · 1 篇旗舰主菜《AI时代洞见》）：\n- 从 playbook 选题池或近期真实职场/行业 AI 替代与商业拆台方向中选 1 个未写过的高价值选题。\n- 联网检索 2025–2026 年权威公开数据与一手报道，全部核实解析为干净直达 URL。\n- 完成主编脱模思考 3 关：拉黑“AI过后人味/真人必回暖”和“1.拥抱AI 2.做IP 3.拼人味”等万能套话，中后段给出反共识、有商业纵深的独到洞见。\n\n任务 B（按需 · 0–2 篇热点随笔《AI新闻近报》）：\n- 联网检索过去 24 小时国内外 AI 圈重大新闻（头部模型发布、算力/芯片巨头大戏、突破性科研或行业洗牌）。\n- 如果没有真正值得讲透的重大新闻，直接跳过，绝不硬凑。\n- 如果有，精选最重磅的 1–2 条（单日上限 2 篇，避免平台频控），按 playbook「4 档文风矩阵 + 主编淡淡黑色幽默与小巧思底座」逐篇成稿。\n\n【每篇稿件的生产与发布闭环】\n1. 按 `YYYY-MM-DD-短标题` 在 `<WORKSPACE_PATH>/content/drafts/` 建文件夹写 `post.md`，`platforms: [wechat_mp, zhihu, baijiahao]`，`ai_generated: false`。\n2. 封面（杜绝千篇一律纯深色代码大字）：优先找 Wikimedia Commons CC 授权高清实拍新闻/人物图，或调用 image-generator 生成无字搞怪讽刺漫画，再用 `python tools/render_assets.py cover <图源URL或本地路径> <draft/images>` 生成三平台专属封面（cover.png / cover_zhihu.png / cover_4x3.png）；如实拍与生图均不可用再退回精简排版封面。\n3. 正文配图（4 张手机端高密度配图：3 张 4:3 定制吐槽漫画 800x620 + 1 张 1:1 极简大字方图 800x800）：将 HTML 写入临时文件后用 `python tools/render_assets.py html <in.html> <out.png> <w> <h>` 渲染。\n4. 逐张调用 read_file 目视检查所有封面与正文图，确认无重叠、无裁切、无挡脸。\n5. 将 `status` 改为 `ready`，运行 `python tools/audit_post.py <slug>` 确保 0 错误 / 0 警告。\n6. 本定时任务已获用户明确授权直接公开发布（不勾选 AI 声明、绝不点定时发布与原创）：执行 `python -m publisher upload <slug> --publish --yes`。若单平台偶发失败，先读失败截图定位后单独补发该平台。\n\n【最终汇报】\n汇总今日实际发布的全部篇目（含旗舰稿与新闻稿篇数、各平台发布状态与链接、若跳过新闻稿说明原因）。"
+  ],
+  "restart_policy": "always",
+  "display_name": "每日8点AI自媒体自动生产与发布",
+  "description": "每天北京时间早上 8:00（Asia/Shanghai）自动生产并三平台直发 1 篇《AI时代洞见》旗舰稿，同时检索过去 24 小时 AI 圈重大新闻，有则最多增发 2 篇《AI新闻近报》，无则跳过。",
+  "agent_permissions": {
+    "workspace_uris": [
+      "file:///<WORKSPACE_PATH>"
+    ],
+    "access_grants": [
+      "command(python -m publisher list)",
+      "command(python -m publisher check)",
+      "command(python -m publisher upload)",
+      "command(python -m publisher mark)",
+      "command(python tools/audit_post.py)",
+      "command(python tools/render_assets.py)"
+    ]
+  }
+}

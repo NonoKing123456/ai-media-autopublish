@@ -1,0 +1,19 @@
+# Secrets & login sessions (NEVER commit)
+.env
+.env.*
+!.env.example
+cookies/
+
+# Generated exports, screenshots & logs
+content/out/
+*.log
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+

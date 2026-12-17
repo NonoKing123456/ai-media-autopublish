@@ -1,0 +1,82 @@
+# 各平台的发布方式和内容限制。
+# 数字是写作时的参考上限，平台规则会变，发现不对直接改这里。
+#
+# method 含义：
+#   wechat_api  - 微信公众号官方接口，推到草稿箱（publisher 已实现）
+#   xhs_mcp     - 小红书，通过 xiaohongshu-mcp 服务由 Claude 调用发布（需另装）
+#   sau         - 视频平台，通过 social-auto-upload 上传（需另装）
+#   browser     - 存进平台草稿箱：优先 python -m publisher upload（Playwright），失败再由 Claude in Chrome 手动操作（已跑通：知乎、公众号、百家号）
+#   export      - 导出成可直接粘贴的文本，手动发或用 Wechatsync 插件同步
+
+platforms:
+  wechat_mp:
+    name: 微信公众号
+    method: browser          # 个人号接口权限受限，改用浏览器；有认证号可改回 wechat_api
+    kinds: [article]
+    title_max: 64
+    digest_max: 120
+    needs_cover: true
+
+  xiaohongshu:
+    name: 小红书
+    method: xhs_mcp
+    kinds: [note, video]
+    title_max: 20
+    body_max: 1000
+    images_max: 18
+    tags_max: 10
+    needs_media: true        # 必须有图片或视频
+
+  zhihu:
+    name: 知乎
+    method: browser
+    kinds: [article]
+    title_max: 100
+
+  baijiahao:
+    name: 百家号
+    method: browser
+    kinds: [article]
+    title_max: 64
+    needs_cover: true
+
+  weibo:
+    name: 微博
+    method: export
+    kinds: [note, article, video]
+    body_max: 2000
+    images_max: 18
+
+  toutiao:
+    name: 今日头条
+    method: export
+    kinds: [article, note]
+    title_max: 30
+
+  douyin:
+    name: 抖音
+    method: sau
+    kinds: [video, note]
+    title_max: 55
+    tags_max: 5
+    needs_media: true
+
+  bilibili:
+    name: B站
+    method: sau
+    kinds: [video]
+    title_max: 80
+    body_max: 2000
+    tags_max: 10
+    needs_video: true
+
+  channels:
+    name: 视频号
+    method: sau
+    kinds: [video]
+    title_max: 16           # 短标题
+    body_max: 1000
+    needs_video: true
+
+  # 想加的其他平台（快手、百家号、CSDN、掘金……）照上面的格式加一段即可，
+  # 先用 method: export，以后再接自动发布。
